@@ -6,7 +6,7 @@ Dokumentasi area tidak bertujuan menyalin ulang isi source code. Dokumentasi are
 Relasi fitur tetap berpusat di `docs/history/features/FXX`.
 Frontend docs hanya menjelaskan route, page, component, state, style, UI flow, dan relasi UI ke fitur.
 
-Pada Greenfield (Build-First Documentation), frontend docs mencatat UI/API/Data yang dibangun melalui batch.
+Pada Greenfield (Build-First Documentation), frontend docs mencatat UI/frontend yang dibangun melalui batch.
 
 ## Aturan Anti-Berantakan
 1. README.md hanya menjelaskan fungsi folder dan aturan penulisan.
