@@ -1,6 +1,6 @@
 # Working System
 
-Sistem kerja WPWK dirancang untuk keamanan, konsistensi, dan keteraturan.
+Sistem kerja WK dirancang untuk keamanan, konsistensi, dan keteraturan.
 
 ## Prinsip Utama
 1. **GitHub sebagai Source of Truth**.
@@ -55,7 +55,7 @@ Setiap batch dianggap selesai jika:
 
 ## Adaptasi Template dan Kedalaman Dokumentasi
 
-WPWK adalah template yang harus disesuaikan dengan kebutuhan project turunan. File seperti `README.md` dan `FEATURES.md` di project turunan wajib diubah untuk mencerminkan project nyata.
+WK adalah template yang harus disesuaikan dengan kebutuhan project turunan. File seperti `README.md` dan `FEATURES.md` di project turunan wajib diubah untuk mencerminkan project nyata.
 
 ### Aturan Adaptasi README.md
 README project turunan sebaiknya berisi:
@@ -229,14 +229,14 @@ Aturan penamaan dan pemisahan fitur:
 - Tidak membutuhkan keputusan baru dari user.
 
 ## Operational Templates
-* `PROJECT_STARTER_CHECKLIST.md` digunakan saat WPWK mulai dipakai untuk project nyata.
+* `PROJECT_STARTER_CHECKLIST.md` digunakan saat WK mulai dipakai untuk project nyata.
 * `ROOM_00_ACCEPTANCE_TEMPLATE.md` digunakan setelah Gemini selesai batch.
 * `SPECIALIST_ANALYSIS_TEMPLATE.md` digunakan saat analisa dilakukan di roomchat spesialis.
 
 ## Referensi Skenario Workflow
 Untuk menentukan alur kerja utama saat memulai, lihat file `START_HERE.md` di root repository. Tersedia dua mode:
 - **Greenfield Mode**: Untuk project baru, ikuti `docs/project/workflow/GREENFIELD_MODE.md`.
-- **Existing Project Mode**: Jika WPWK diterapkan pada project yang sudah berjalan, gunakan `docs/project/workflow/EXISTING_MODE.md`. Existing adoption harus dimulai dari audit/docs-only.
+- **Existing Project Mode**: Jika WK diterapkan pada project yang sudah berjalan, gunakan `docs/project/workflow/EXISTING_MODE.md`. Existing adoption harus dimulai dari audit/docs-only.
 
 Untuk memilih cara kerja spesifik seperti docs-first, client-first, server-first, prototype, production-safe, atau specialist analysis room, gunakan `docs/project/workflow/WORKFLOW_SCENARIOS.md`.
 WORKFLOW_SCENARIOS.md tidak menggantikan WORKING_SYSTEM.md, hanya menjadi playbook skenario.
@@ -245,3 +245,54 @@ WORKFLOW_SCENARIOS.md tidak menggantikan WORKING_SYSTEM.md, hanya menjadi playbo
 - Jangan menyimpan credential/secret di repository (gunakan file `.env.example` sebagai panduan).
 - Jangan men-generate kode ekstensif di luar scope instruksi.
 - Eksekutor dilarang melakukan `git commit` dan `git push`.
+
+## Fungsi Dokumen Area (Build-First)
+
+WK-Web-Greenfield menggunakan pendekatan **Build-First Documentation**. Area docs mencatat hasil pembangunan, bukan hasil audit aplikasi lama.
+
+### 1. `CURRENT_STATUS.md`
+Berfungsi sebagai dashboard posisi kerja terakhir. Menjawab:
+- terakhir membangun sampai batch apa?
+- frontend/backend/database sudah dibuat sampai mana?
+- next build apa?
+
+### 2. `FEATURE_HISTORY.md`
+Berfungsi sebagai index semua fitur/batch yang dibangun. Bukan tempat detail panjang, melainkan mengarah ke `docs/history/features/FXX`.
+
+### 3. `docs/history/features/FXX.md`
+Pusat detail tiap batch/fitur. Menjawab:
+- batch ini membangun apa?
+- file apa yang dibuat?
+- area apa yang berubah?
+- status build-nya apa?
+- next build apa?
+
+### 4. `docs/frontend/`
+Mencatat area frontend. Menjawab:
+- frontend apa yang sudah dibuat?
+- struktur frontend sekarang seperti apa?
+- komponen apa yang sudah tersedia?
+- batch mana yang membuatnya?
+
+### 5. `docs/backend/`
+Mencatat area backend/API. Menjawab:
+- backend apa yang sudah dibuat?
+- route/API apa yang sudah dibuat?
+- service/controller apa yang tersedia?
+- batch mana yang membuatnya?
+
+### 6. `docs/database/`
+Mencatat area database/data model. Menjawab:
+- database apa yang dipilih?
+- schema apa yang sudah dibuat?
+- table/model apa yang sudah tersedia?
+- migration/seed apa yang tersedia?
+- batch mana yang membuatnya?
+
+### 7. `docs/development/`
+Mencatat cara menjalankan project dan kondisi teknis development. Menjawab:
+- cara install project baru;
+- cara run local;
+- script dev/build/lint/test;
+- env yang dibutuhkan;
+- setup tooling yang dibuat.
