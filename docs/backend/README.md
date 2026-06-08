@@ -1,35 +1,26 @@
 # Backend Documentation
 
-Folder ini akan berisi dokumentasi khusus terkait area backend, mencakup desain API, arsitektur server, integrasi layanan pihak ketiga, dan keamanan.
+Fungsi folder `docs/backend/` adalah sebagai peta teknis API/server/business logic.
+Dokumentasi area tidak bertujuan menyalin ulang isi source code. Dokumentasi area hanya mencatat peta relasi fitur, lokasi file penting, status teknis, known gaps, dan next step. Source code tetap menjadi sumber kebenaran teknis terakhir.
 
-## Fungsi Dokumentasi Backend
-Sebagai panduan utama untuk struktur endpoint, autentikasi, serta aturan bisnis logic dan perizinan.
+Relasi fitur tetap berpusat di `docs/history/features/FXX`.
+Backend docs mencatat endpoint, controller, service, middleware, auth, security, integrations, dan relasi API ke fitur.
 
-## Apa Saja yang Harus Dicatat?
-Saat project mulai mengimplementasikan backend/API, dokumentasi wajib mencatat daftar endpoint, metode HTTP, skema payload/response, serta mekanisme pengamanan data.
+Pada Greenfield (Build-First Documentation), backend docs mencatat API/backend yang dibangun melalui batch.
 
-## Aturan Pencatatan: Single Role Project
-- **Endpoint Utama**: Daftar endpoint penting (misal `/api/users`, `/api/products`).
-- **Public vs Protected Endpoint**: Endpoint mana yang terbuka dan mana yang butuh token/sesi.
-- **Middleware/Auth**: Mekanisme autentikasi yang digunakan (misal JWT, Session).
-- **Request/Response Penting**: Struktur data yang dikirim dan diterima.
-- **Business Logic Utama**: Aturan khusus yang diproses di server (misal: kalkulasi diskon).
-
-## Aturan Pencatatan: Multi Role Project
-- **Endpoint Berdasarkan Role**: Pengelompokan endpoint sesuai role yang diizinkan.
-- **Permission Matrix Endpoint**: Tabel detail endpoint, aksi (GET/POST), dan role yang memiliki akses.
-- **Middleware Role Checking**: Penjelasan cara backend memblokir akses dari role yang tidak berhak.
-- **Batasan Akses Data**: Aturan agar user hanya bisa mengakses datanya sendiri meskipun punya role yang sama.
-- **Risiko Keamanan Backend**: Peringatan bahwa backend adalah gerbang pertahanan terakhir yang harus memvalidasi setiap payload.
-
-## Template Ringkas
-```markdown
-### API Endpoints
-- `POST /api/auth/login` (Public)
-- `GET /api/users/me` (Protected - All Roles)
-- `DELETE /api/products/:id` (Protected - Admin Only)
-
-### Auth & Middleware
-- Strategy: ...
-- Role Checking Middleware: ...
-```
+## Aturan Anti-Berantakan
+1. README.md hanya menjelaskan fungsi folder dan aturan penulisan.
+2. OVERVIEW.md hanya gambaran besar area.
+3. FEATURE_*_MAP.md hanya relasi fitur ke area teknis.
+4. MAP file harus berupa tabel/index singkat, bukan narasi panjang.
+5. Detail panjang masuk ke subfolder features/.
+6. File detail per fitur hanya dibuat jika fitur tersebut benar-benar punya relasi penting ke area itu.
+7. Jangan membuat file kosong untuk semua fitur.
+8. Jangan duplikasi isi docs/history/features/FXX ke frontend/backend/database.
+9. docs/history/features/FXX tetap pusat cerita fitur.
+10. docs/frontend, docs/backend, docs/database hanya peta teknis pendukung.
+11. CURRENT_STATUS.md hanya checkpoint terakhir.
+12. FEATURE_HISTORY.md hanya index fitur.
+13. Jika catatan teknis belum jelas, tulis Unknown atau Needs Review, jangan mengarang.
+14. Jika area tidak dibutuhkan fitur, tulis Not Required.
+15. Source code tetap sumber kebenaran teknis terakhir.

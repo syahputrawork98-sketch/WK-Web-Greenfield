@@ -293,3 +293,11 @@ Mencatat cara menjalankan project dan kondisi teknis development. Menjawab:
 - script dev/build/lint/test;
 - env yang dibutuhkan;
 - setup tooling yang dibuat.
+
+## Area Documentation Structure
+- Docs area adalah navigation map, bukan source-code duplicate.
+- Struktur utama: overview + map + feature-specific detail.
+- Folder: `docs/frontend`, `docs/backend`, `docs/database`, `docs/development`.
+- Detail per fitur ada di subfolder `features/` jika diperlukan.
+- Source code tetap sumber kebenaran teknis terakhir.
+- Pada mode ini (Greenfield), menggunakan prinsip Build-First Documentation.

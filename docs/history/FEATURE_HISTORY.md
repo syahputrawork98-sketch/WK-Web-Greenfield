@@ -10,3 +10,5 @@ Catatan:
 - F00 adalah titik nol template Greenfield.
 - F00 bukan fitur aplikasi user.
 - F01 dan seterusnya digunakan ketika template mulai dipakai untuk project nyata.
+
+- [x] **F01** — Area Documentation Structure Standardization (Completed)
